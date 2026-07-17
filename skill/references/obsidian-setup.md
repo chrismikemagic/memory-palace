@@ -1,4 +1,16 @@
-# Registering the memory folder as an Obsidian vault
+# Installing Obsidian and registering the memory folder as a vault
+
+## 0. Install Obsidian (if missing)
+
+Detect first: macOS check /Applications/Obsidian.app; Linux check `which obsidian` plus flatpak/snap lists; Windows check `winget list Obsidian` or the default install path.
+
+- macOS: `brew install --cask obsidian` (if no Homebrew, download the dmg from obsidian.md/download and copy the app to /Applications)
+- Windows: `winget install -e --id Obsidian.Obsidian`
+- Linux: `flatpak install -y flathub md.obsidian.Obsidian` or `snap install obsidian --classic`; AppImage from obsidian.md/download as fallback
+
+Launch it once after installing so it creates its app-data folder, then quit before writing the registry in step 2.
+
+## Registering the vault
 
 Try the friendly path first; fall back to direct registry writing.
 

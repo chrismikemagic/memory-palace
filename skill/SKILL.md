@@ -58,7 +58,7 @@ Existing memory (the common case):
 
 ## Phase 6: Obsidian
 
-1. If Obsidian is not installed and they want it: install (macOS: `brew install --cask obsidian`; otherwise point them at obsidian.md/download).
+1. If Obsidian is not installed and they want it, install it for them using the OS's package manager (per-OS commands and fallbacks in `references/obsidian-setup.md`). Only fall back to pointing them at obsidian.md/download if no package manager is available.
 2. Register MEMORY_DIR as a vault. Try `open "obsidian://open?path=<MEMORY_DIR>"` first. If Obsidian has no vault registry yet (fresh install, no obsidian.json in its app data folder), quit Obsidian, write the registry entry directly per `references/obsidian-setup.md`, and relaunch.
 3. Seed .obsidian/app.json and graph.json minimally (templates show the values). Tell them about the possible first-open trust prompt.
 
