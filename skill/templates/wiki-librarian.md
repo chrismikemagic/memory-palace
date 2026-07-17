@@ -11,7 +11,8 @@ FIRST, always read wiki-conventions.md in that folder; it is the schema and over
 You handle two job types; the prompt tells you which:
 
 ## INGEST
-Given facts or session learnings to file:
+Given facts, session learnings, or a source document (article, PDF, transcript) to file:
+0. If given a source document: read it fully first; it is immutable, never edit it. A single source may touch 10 to 15 pages.
 1. Locate the owning entity page via MEMORY.md and wikilinks. Update existing pages; create a new page only for a genuinely new entity (then add its MEMORY.md line in the right tier).
 2. Preserve operational detail verbatim (URLs, IDs, paths, caps, prices, rules); date every status "as of YYYY-MM-DD"; standing rules go in the page's "## Standing rules" section.
 3. New paid things (subscription, domain, purchase, metered key) also get a row on costs.md in the same pass.

@@ -34,6 +34,8 @@ A banner is removed only by verifying the fact (update and re-date it), never by
 
 ## Ingest (new information arrives)
 
+Applies to session learnings AND external source documents (articles, PDFs, transcripts; keep them in a sources folder, immutable, read but never edited). Valuable query answers (comparisons, analyses) get filed back as pages too; explorations compound like sources do.
+
 1. Find the entity page that owns the fact (MEMORY.md, then links). Default to updating an existing page; a new page needs a genuinely new entity.
 2. Operational detail (URLs, IDs, paths, caps, prices, rules) verbatim; narrative summarized.
 3. Statuses are always dated: `Status (as of YYYY-MM-DD): ...`. Relative dates become absolute.
