@@ -1,5 +1,16 @@
 # Installing Obsidian and registering the memory folder as a vault
 
+## CRITICAL: the hidden-folder wall
+
+Claude's memory lives under ~/.claude, a hidden dot-folder, and Obsidian REFUSES to open vaults inside hidden folders (it fails silently: registry entry present, vault never opens, "Unable to find a vault" on the URI). ALWAYS create a visible symlink and register THAT as the vault path:
+
+```bash
+ln -sfn "<MEMORY_DIR>" "$HOME/Memory Palace"    # macOS/Linux
+mklink /D "%USERPROFILE%\Memory Palace" "<MEMORY_DIR>"    # Windows, admin or dev-mode shell
+```
+
+Use "$HOME/Memory Palace" (or the user's preferred visible location) everywhere a vault path appears below. Verify success by checking that .obsidian/workspace.json appears inside MEMORY_DIR after Obsidian launches; registry entries alone prove nothing.
+
 ## 0. Install Obsidian (if missing)
 
 Detect first: macOS check /Applications/Obsidian.app; Linux check `which obsidian` plus flatpak/snap lists; Windows check `winget list Obsidian` or the default install path.
