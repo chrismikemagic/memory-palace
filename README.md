@@ -15,6 +15,7 @@ You also get it as a real wiki you can browse: the memory folder becomes an Obsi
 - **A librarian agent.** Any Claude session can delegate filing new facts or a health sweep to it by name.
 - **A weekly lint job** that checks links, flags stale statuses, and commits the result (macOS launchd, Linux cron, or Windows Task Scheduler).
 - **Git history and a full backup** before a single file is touched. Undo is one command.
+- **Built for trusting agents with it.** Claims carry provenance tags ([Verified date] / [Reported] / [Judgment]) and read-only verify pointers, so the weekly lint can check the wiki against reality instead of just against itself. Optional upgrades: a nightly job that diffs your repos' git history against the wiki (git is ground truth for what shipped), a session-end hook that auto-files durable facts from big sessions, and calendar reminders created for anything with an expiry date.
 - **Obsidian, wired up.** The folder registers as a vault and opens with your new Home page.
 
 ## Install

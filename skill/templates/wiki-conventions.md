@@ -21,6 +21,12 @@ This memory folder is a wiki (Karpathy LLM-wiki model), maintained with Wikipedi
 - Frontmatter on every page: `name` (slug = filename), `description` (one-liner, drives recall), `metadata.type` (user | feedback | project | reference).
 - **Red links welcome**: a wikilink to a page that does not exist yet marks an article worth writing. Lint reviews them.
 
+## Provenance and verification
+
+- **Provenance tags** on consequential claims: `[Verified YYYY-MM-DD]` (directly observed that date), `[Reported]` (second-hand), `[Judgment]` (inference). Agents may act autonomously on Verified claims; Reported claims get checked before any state-changing action; Judgment claims are opinions.
+- **Verify pointers**: load-bearing claims carry `(verify: <read-only command or location>)` showing how to prove them. Verify commands MUST be read-only. Lint samples these and re-dates or corrects claims from reality.
+- **Expiries fire, don't wait**: anything written with a future expiry/renewal date also gets a calendar reminder at write time when calendar access exists; the weekly lint surfaces anything expiring within 30 days in its digest.
+
 ## Maintenance banners
 
 Flag problems on the page instead of letting it rot; the lint pass adds and removes these:
@@ -56,6 +62,8 @@ Weekly (scheduled) or on demand via wiki-librarian: broken wikilinks and index d
 ## WikiProjects (agent subdivision)
 
 Page clusters can be owned by parallel agents: each owns a disjoint set of pages, links across boundaries by agreed slugs, communicates through the pages and log.md, and never edits MEMORY.md (the coordinator owns the index). The wiki is the shared blackboard.
+
+Concurrent-write rules: partition by page; a live agent owns its assigned pages until it reports done. A fact touching another agent's page goes to log.md instead (append-only never conflicts) and gets folded in later. On a content conflict, the latest-dated claim wins; unresolvable conflicts get DISPUTED banners on both pages. Automated pipelines also write here: nightly git-log ingest and session-end ingest, when installed.
 
 ## Hard rules
 

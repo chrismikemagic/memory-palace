@@ -54,7 +54,13 @@ Existing memory (the common case):
    - macOS: LaunchAgent from `templates/launchagent.plist` in ~/Library/LaunchAgents, load with launchctl.
    - Linux: crontab entry, weekly.
    - Windows: schtasks weekly task running the script via the shell Claude Code uses.
-   The script runs `claude -p` headlessly with the lint instructions; warn the user it uses their Claude usage.
+   The script runs `claude -p` headlessly with the lint instructions; warn the user it uses their Claude usage. Use scoped flags (--permission-mode acceptEdits plus an --allowedTools list), never a blanket permissions bypass; every headless script must export CLAUDE_WIKI_HEADLESS=1 so the session-end hook cannot recurse.
+3. Trust upgrades (offer each; they are what make the wiki safe for autonomous agents):
+   - Nightly git-log ingest: `templates/wiki-ingest-gitlog.sh` scheduled daily, filling the repo globs for where their code lives. Git history is ground truth, so this closes the "work happened outside a session" blind spot.
+   - Session-end auto-filing: `templates/wiki-session-ingest.sh` plus a SessionEnd hook in ~/.claude/settings.json (wiring shown at the top of the script). Warn about usage cost; the guards (size threshold, 30-minute cooldown, recursion env var) must stay.
+   - Verification seeding: run an agent over the finished entity pages adding read-only `(verify: ...)` pointers and provenance tags ([Verified date]/[Reported]/[Judgment]) to the most load-bearing claims, per the conventions.
+   - Expiry reminders: if a calendar tool is connected, create events a few days before any recorded token/domain/membership expiry.
+   - Digest delivery: ask where they want the weekly 3-item lint digest (OS notification is the default in the script; offer their messaging channel if one is connected).
 
 ## Phase 6: Obsidian
 
