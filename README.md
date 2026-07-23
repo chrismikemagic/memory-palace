@@ -88,3 +88,7 @@ Delete the symlink at `~/.claude/skills/memory-palace`, the agent at `~/.claude/
 Built by [Chris Michael](https://chrismichael.site) with Claude. Inspired by Andrej Karpathy's LLM wiki gist and by how Wikipedia actually stays alive. If you build on this, a credit link back is appreciated.
 
 MIT license.
+
+## Part of Claude Toolkit
+
+This is one of a few open tools I built to make Claude Code run better. See the full set at [claude-toolkit](https://github.com/chrismikemagic/claude-toolkit).
